@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Elaboración | Nubisweet</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: radial-gradient(circle, #8b0000, #300000);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* PARTICULAS */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:10px 20px;
+  background:rgba(0,0,0,0.6);
+  z-index:10;
+}
+
+.nav-links a{
+  margin:0 10px;
+  color:white;
+  text-decoration:none;
+}
+.nav-links a:hover{ color:#ffd700; }
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding-top:100px;
+}
+
+.header h1{
+  font-size:3rem;
+  color:#ffd700;
+}
+
+/* TIMELINE */
+.timeline{
+  position:relative;
+  width:90%;
+  margin:auto;
+  margin-top:50px;
+}
+
+/* LINEA CENTRAL */
+.timeline::after{
+  content:'';
+  position:absolute;
+  width:4px;
+  background:white;
+  top:0;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+/* PASOS */
+.step{
+  position:relative;
+  width:50%;
+  padding:20px 30px;
+  box-sizing:border-box;
+}
+
+/* izquierda */
+.left{
+  left:0;
+  text-align:right;
+}
+
+/* derecha */
+.right{
+  left:50%;
+}
+
+/* CONTENIDO TEXTO */
+.content{
+  background:#111;
+  padding:15px;
+  border-radius:10px;
+  display:inline-block;
+  box-shadow:0 0 10px rgba(255,215,0,0.2);
+}
+
+/* PUNTO */
+.step::before{
+  content:'';
+  position:absolute;
+  width:15px;
+  height:15px;
+  background:#ffd700;
+  border-radius:50%;
+  top:30px;
+  right:-8px;
+  z-index:1;
+}
+
+.right::before{
+  left:-8px;
+}
+
+/* IMAGEN FUERA DEL CUADRO */
+.image{
+  position:absolute;
+  top:20px;
+  width:80px;
+}
+
+.left .image{
+  right:-120px;
+}
+
+.right .image{
+  left:-120px;
+}
+
+.image img{
+  width:100%;
+  border-radius:8px;
+}
+
+/* OBSERVACION */
+.obs{
+  margin:80px auto;
+  width:80%;
+  background:#111;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 0 15px rgba(255,215,0,0.3);
+}
+
+/* BOTON */
+.btn{
+  display:block;
+  margin:20px auto 60px;
+  padding:12px 25px;
+  background:#ffd700;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+/* GALLETAS */
+.cookie{
+  position:fixed;
+  z-index:0;
+  pointer-events:none;
+  opacity:0.7;
+}
+
+.cookie1{
+  bottom:20px;
+  left:20px;
+  width:90px;
+  animation:float 4s infinite ease-in-out;
+}
+
+.cookie2{
+  top:150px;
+  right:30px;
+  width:60px;
+  animation:float 5s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-15px); }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div>Nubisweet</div>
+  <div class="nav-links">
+    <a href="mision.html">Misión</a>
+    <a href="elaboracion.html">Elaboración</a>
+    <a href="organigrama.html">Organigrama</a>
+    <a href="croquis.html">Croquis</a>
+  </div>
+</div>
+
+<div class="header">
+  <h1>🍪 Proceso de Elaboración</h1>
+</div>
+
+<div class="timeline">
+
+  <div class="step left">
+    <div class="content">1. Seleccionar la harina</div>
+    <div class="image"><img src="arina.png"></div>
+  </div>
+
+  <div class="step right">
+    <div class="content">2. Mezclar ingredientes secos</div>
+    <div class="image"><img src="mescla.png"></div>
+  </div>
+
+  <div class="step left">
+    <div class="content">3. Agregar huevos</div>
+    <div class="image"><img src="huevos.png"></div>
+  </div>
+
+  <div class="step right">
+    <div class="content">4. Incorporar la harina</div>
+    <div class="image"><img src="incorporar.png"></div>
+  </div>
+
+  <div class="step left">
+    <div class="content">5. Tiempo de reposo</div>
+    <div class="image"><img src="tiempo.png"></div>
+  </div>
+
+  <div class="step right">
+    <div class="content">6. Preparación</div>
+    <div class="image"><img src="arina.png"></div>
+  </div>
+
+  <div class="step left">
+    <div class="content">7. Horneado</div>
+    <div class="image"><img src="fuego.png"></div>
+  </div>
+
+  <div class="step right">
+    <div class="content">8. Decoración</div>
+  </div>
+
+  <div class="step left">
+    <div class="content">9. Empaque</div>
+  </div>
+
+</div>
+
+<!-- OBSERVACION -->
+<div class="obs">
+  <strong>Observación:</strong> Ten un buen lavado de manos ya que las galletas tienen contacto con la piel.
+</div>
+
+<button class="btn" onclick="history.back()">⬅ Volver</button>
+
+<!-- GALLETAS -->
+<img src="galleta.png" class="cookie cookie1">
+<img src="galleta.png" class="cookie cookie2">
+
+<!-- PARTICULAS -->
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<60;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2,
+    d:Math.random()*1
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  ctx.globalAlpha=0.7;
+
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  update();
+}
+
+function update(){
+  particles.forEach(p=>{
+    p.y += p.d;
+    if(p.y > canvas.height){
+      p.y = 0;
+      p.x = Math.random()*canvas.width;
+    }
+  });
+}
+
+setInterval(draw,30);
+</script>
+
+</body>
+</html>

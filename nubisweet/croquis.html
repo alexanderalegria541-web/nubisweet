@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Croquis | Nubisweet</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: radial-gradient(circle, #8b0000, #300000);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* PARTICULAS */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:10px 20px;
+  background:rgba(0,0,0,0.6);
+  z-index:10;
+}
+
+.nav-links a{
+  margin:0 10px;
+  color:white;
+  text-decoration:none;
+}
+.nav-links a:hover{ color:#ffd700; }
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding-top:100px;
+}
+
+.header h1{
+  font-size:3rem;
+  color:#ffd700;
+}
+
+/* CONTENEDOR */
+.container{
+  width:90%;
+  margin:auto;
+  margin-top:40px;
+}
+
+/* CARDS */
+.card{
+  background:#111;
+  border-radius:20px;
+  padding:20px;
+  margin:40px 0;
+  box-shadow:0 0 20px rgba(255,215,0,0.2);
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.02);
+  box-shadow:0 0 25px #ffd700;
+}
+
+.card img{
+  width:100%;
+  max-width:500px;
+  border-radius:15px;
+  margin-top:15px;
+}
+
+/* BOTON */
+.btn{
+  display:block;
+  margin:40px auto;
+  padding:12px 25px;
+  background:#ffd700;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+/* GALLETAS */
+.cookie{
+  position:fixed;
+  z-index:0;
+  pointer-events:none;
+  opacity:0.7;
+}
+
+.cookie1{
+  bottom:20px;
+  left:20px;
+  width:100px;
+  animation:float 4s infinite ease-in-out;
+}
+
+.cookie2{
+  top:150px;
+  right:30px;
+  width:70px;
+  animation:float 5s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-15px); }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div>Nubisweet</div>
+  <div class="nav-links">
+    <a href="mision.html">Misión</a>
+    <a href="elaboracion.html">Elaboración</a>
+    <a href="organigrama.html">Organigrama</a>
+    <a href="croquis.html">Croquis</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🗺️ Croquis de la Empresa</h1>
+</div>
+
+<div class="container">
+
+  <!-- UBICACION -->
+  <div class="card">
+    <h2>📍 Ubicación de la Empresa</h2>
+    <p>Aquí se muestra la ubicación general de Nubisweet.</p>
+    <img src="croquis uvicacion.png">
+  </div>
+
+  <!-- INTERIOR -->
+  <div class="card">
+    <h2>🏠 Interior de la Empresa</h2>
+    <p>Distribución interna del área de trabajo.</p>
+    <img src="interior.png">
+  </div>
+
+</div>
+
+<button class="btn" onclick="history.back()">⬅ Volver</button>
+
+<!-- GALLETAS -->
+<img src="galleta.png" class="cookie cookie1">
+<img src="galleta.png" class="cookie cookie2">
+
+<!-- PARTICULAS -->
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<60;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2,
+    d:Math.random()*1
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  ctx.globalAlpha=0.7;
+
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  update();
+}
+
+function update(){
+  particles.forEach(p=>{
+    p.y += p.d;
+    if(p.y > canvas.height){
+      p.y = 0;
+      p.x = Math.random()*canvas.width;
+    }
+  });
+}
+
+setInterval(draw,30);
+</script>
+
+</body>
+</html>

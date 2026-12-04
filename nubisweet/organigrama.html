@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Organigrama | Nubisweet</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: radial-gradient(circle, #8b0000, #300000);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* PARTICULAS */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  z-index:10;
+  box-sizing:border-box;
+}
+
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo{
+  width:60px;
+  border-radius:50%;
+  box-shadow:0 0 15px #ffd700;
+}
+
+.nav-links a{
+  margin:0 10px;
+  color:white;
+  text-decoration:none;
+}
+
+.nav-links a:hover{
+  color:#ffd700;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding-top:120px;
+}
+
+.header h1{
+  font-size:3rem;
+  color:#ffd700;
+}
+
+/* ORGANIGRAMA */
+.org{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:30px;
+  width:100%;
+}
+
+/* DIRECCION GENERAL */
+.org-parent{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  margin-bottom:42px;
+}
+
+.org-parent::after{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:50%;
+  height:42px;
+  width:2px;
+  background:white;
+}
+
+/* FOTOGRAFIAS */
+.person-photo{
+  width:110px;
+  height:130px;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:5px;
+  border:2px solid #ffd700;
+  box-shadow:0 0 12px rgba(255,215,0,0.3);
+}
+
+/* CUADROS */
+.box{
+  background:#111;
+  padding:12px 10px;
+  border-radius:10px;
+  margin:10px 0;
+  text-align:center;
+  width:100%;
+  min-height:85px;
+  box-sizing:border-box;
+  box-shadow:0 0 10px rgba(255,215,0,0.2);
+}
+
+.box strong{
+  color:#ffd700;
+  display:block;
+  margin-bottom:5px;
+}
+
+/* DEPARTAMENTOS */
+.areas{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:20px;
+  width:95%;
+  max-width:1100px;
+  position:relative;
+}
+
+/* LINEA HORIZONTAL */
+.areas::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:12.5%;
+  right:12.5%;
+  height:2px;
+  background:white;
+}
+
+/* CADA ENCARGADO */
+.col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  padding-top:26px;
+}
+
+/* LINEAS VERTICALES */
+.col::before{
+  content:"";
+  position:absolute;
+  top:0;
+  height:26px;
+  width:2px;
+  background:white;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+  .org{
+    overflow-x:auto;
+    align-items:flex-start;
+  }
+
+  .org-parent{
+    align-self:center;
+  }
+
+  .areas{
+    min-width:850px;
+  }
+}
+
+/* GALLETAS */
+.cookie{
+  position:fixed;
+  z-index:0;
+  pointer-events:none;
+  opacity:0.8;
+}
+
+/* ABAJO IZQUIERDA */
+.cookie1{
+  bottom:20px;
+  left:20px;
+  width:110px;
+  animation:entrada1 1.5s ease;
+}
+
+/* ARRIBA DERECHA */
+.cookie2{
+  top:140px;
+  right:30px;
+  width:70px;
+  animation:entrada2 1.5s ease;
+}
+
+/* ANIMACIONES */
+@keyframes entrada1{
+  from{
+    transform:translateY(100px) scale(0.6);
+    opacity:0;
+  }
+  to{
+    transform:translateY(0) scale(1);
+    opacity:0.8;
+  }
+}
+
+@keyframes entrada2{
+  from{
+    transform:translateX(100px) scale(0.6);
+    opacity:0;
+  }
+  to{
+    transform:translateX(0) scale(1);
+    opacity:0.8;
+  }
+}
+
+/* BOTON REGRESAR */
+.btn-back{
+  display:block;
+  margin:40px auto;
+  padding:12px 25px;
+  background:#ffd700;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn-back:hover{
+  transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PARTICULAS -->
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-left">
+    <img src="logo.png" class="logo">
+    <span>Nubisweet</span>
+  </div>
+
+  <div class="nav-links">
+    <a href="mision.html">Misión</a>
+    <a href="elaboracion.html">Elaboración</a>
+    <a href="organigrama.html">Organigrama</a>
+    <a href="croquis.html">Croquis</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>📊 Organigrama</h1>
+</div>
+
+<!-- ORGANIGRAMA -->
+<div class="org">
+
+  <!-- DIRECCION GENERAL -->
+  <div class="org-parent">
+
+    <img src="eduardo.jpeg"
+         class="person-photo"
+         alt="Director general">
+
+    <div class="box">
+      <strong>DIRECCIÓN GENERAL</strong>
+      EDUARDO.M
+    </div>
+
+  </div>
+
+  <!-- DEPARTAMENTOS -->
+  <div class="areas">
+
+    <!-- PRODUCCION -->
+    <div class="col">
+
+      <img src="alegria.jpeg"
+           class="person-photo"
+           alt="Encargado de producción">
+
+      <div class="box">
+        <strong>ENCARGADO DE PRODUCCIÓN</strong>
+        ALEGRIA.D
+      </div>
+
+    </div>
+
+    <!-- FINANZAS Y MARKETING -->
+    <div class="col">
+
+      <img src="constantino.jpeg"
+           class="person-photo"
+           alt="Encargado de finanzas y marketing">
+
+      <div class="box">
+        <strong>ENCARGADO DE FINANZAS Y MARKETING</strong>
+        CONSTANTINO.A
+      </div>
+
+    </div>
+
+    <!-- RECURSOS HUMANOS -->
+    <div class="col">
+
+      <img src="sol.jpeg"
+           class="person-photo"
+           alt="Encargado de recursos humanos">
+
+      <div class="box">
+        <strong>ENCARGADO DE RECURSOS HUMANOS</strong>
+        SOL E.
+      </div>
+
+    </div>
+
+    <!-- ALMACEN Y COMPRAS -->
+    <div class="col">
+
+      <img src="kevin.jpeg"
+           class="person-photo"
+           alt="Encargado de almacén y compras">
+
+      <div class="box">
+        <strong>ENCARGADO DE ALMACÉN Y COMPRAS</strong>
+        PEÑA.K
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- BOTON REGRESAR -->
+<button class="btn-back" onclick="history.back()">⬅ Regresar</button>
+
+<!-- GALLETAS -->
+<img src="galleta.png" class="cookie cookie1">
+<img src="galleta.png" class="cookie cookie2">
+
+<!-- PARTICULAS SCRIPT -->
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<60;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2,
+    d:Math.random()*1
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  ctx.globalAlpha=0.7;
+
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  update();
+}
+
+function update(){
+  particles.forEach(p=>{
+    p.y += p.d;
+    if(p.y > canvas.height){
+      p.y = 0;
+      p.x = Math.random()*canvas.width;
+    }
+  });
+}
+
+setInterval(draw,30);
+</script>
+
+</body>
+</html>

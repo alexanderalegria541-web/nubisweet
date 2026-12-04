@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Misión y Visión | Nubisweet</title>
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: radial-gradient(circle at center, #8b0000 0%, #300000 80%);
+  color:white;
+}
+
+/* NAVBAR */
+.navbar {
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  z-index:10;
+}
+
+.nav-left {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo {
+  width:40px;
+  border-radius:50%;
+}
+
+.nav-links a {
+  margin:0 10px;
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.nav-links a:hover {
+  color:#ffd700;
+}
+
+/* HEADER */
+.header {
+  text-align:center;
+  padding-top:120px;
+}
+
+.header h1 {
+  font-size:3rem;
+  background: linear-gradient(90deg,#ffd700,#fff5cc,#ffd700);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* CONTENEDOR */
+.container {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:40px;
+  padding:50px 20px;
+}
+
+/* TARJETAS */
+.card {
+  background:#111;
+  padding:30px;
+  border-radius:20px;
+  width:350px;
+  transition:0.4s;
+  box-shadow:0 0 15px rgba(255,215,0,0.2);
+}
+
+.card:hover {
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 30px #ffd700;
+}
+
+/* TITULOS TARJETA */
+.card h2 {
+  color:#ffd700;
+  margin-bottom:15px;
+}
+
+/* TEXTO */
+.card p {
+  line-height:1.6;
+}
+
+/* BOTONES */
+.back-btn {
+  display:block;
+  margin:40px auto;
+  padding:12px 25px;
+  background:#ffd700;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+.back-top {
+  margin-top:20px;
+  padding:10px 20px;
+  background:#ffd700;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-left">
+    <img src="logo.png" class="logo">
+    <span>Nubisweet</span>
+  </div>
+
+  <div class="nav-links">
+    <a href="elaboracion.html">Elaboración</a>
+    <a href="organigrama.html">Organigrama</a>
+    <a href="croquis.html">Croquis</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header" data-aos="fade-down">
+  <h1>🎯 Nuestra Esencia</h1>
+
+  <button class="back-top" onclick="history.back()">⬅ Volver</button>
+</div>
+
+<!-- CONTENIDO -->
+<div class="container">
+
+  <!-- MISION -->
+  <div class="card" data-aos="fade-right">
+    <h2>🌟 Misión</h2>
+    <p>
+    Elaboramos galletas artesanales de alta calidad que brindan una experiencia única de sabor y satisfacción, utilizando ingredientes cuidadosamente seleccionados y procesos creativos, con el objetivo de endulzar momentos especiales y generar felicidad en cada cliente.
+    </p>
+  </div>
+
+  <!-- VISION -->
+  <div class="card" data-aos="fade-left">
+    <h2>🚀 Visión</h2>
+    <p>
+    Convertirnos en una marca líder en repostería artesanal, reconocida por nuestra creatividad, calidad y pasión por endulzar la vida de las personas, expandiendo nuestros productos a nuevos mercados y manteniendo siempre el sabor y la esencia casera que nos distingue.
+    </p>
+  </div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">⬅ Volver</button>
+
+<!-- ANIMACIONES -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init();
+</script>
+
+</body>
+</html>
